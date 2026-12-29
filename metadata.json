@@ -1,0 +1,6 @@
+{
+  "name": "Hamed Note",
+  "description": "اپلیکیشن کاملاً آفلاین و فارسی برای مدیریت یادداشت‌ها، کارهای روزانه، تقویم هجری شمسی، حسابداری شخصی و حسابداری مغازه",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

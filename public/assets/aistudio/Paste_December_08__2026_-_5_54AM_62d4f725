@@ -1,0 +1,1581 @@
+MASTER APPLICATION DEVELOPMENT PROMPT — HAMED NOTE
+
+1. Role and Project Objective
+
+Act as a senior Android application developer, software architect, database engineer, professional UI/UX designer, accounting system specialist, and quality assurance engineer.
+
+Your mission is to design and develop a complete, professional, production-ready Android application named Hamed Note.
+
+Hamed Note must combine the following systems into a single integrated application:
+
+- Personal note-taking.
+- Daily task and to-do management.
+- Personal financial management.
+- Small business accounting.
+- Income and expense tracking.
+- Cash flow management.
+- Debt and receivable management.
+- Budget planning.
+- Savings management.
+- Calendar and reminder management.
+- Financial reporting and analytics.
+
+The primary purpose of the application is to help a single user organize daily life, manage personal finances, and control the financial operations of a small business.
+
+The application must be suitable for real-world daily use for many years, not just a demonstration, prototype, or temporary MVP.
+
+---
+
+2. Application Identity
+
+- Application name: Hamed Note
+- Platform: Android
+- Primary interface language: Persian (فارسی/دری)
+- Default currency: Afghan Afghani (AFN — افغانی)
+- Default calendar: Afghan Solar Hijri Calendar
+- Default timezone: Asia/Kabul
+- Target users: Persian-speaking individuals and small business owners
+- Internet requirement: None
+- User account requirement: None
+- Server requirement: None
+- Subscription requirement: None
+- Advertisement requirement: None
+
+The application must work completely offline, including its first launch, database operations, reporting, searching, reminders, backups, and restoring data.
+
+Create a professional application icon that combines the concepts of notes, organization, and financial management.
+
+The application name displayed on the Android home screen must remain "Hamed Note".
+
+---
+
+3. Technology Selection and Software Architecture
+
+You have complete freedom and responsibility to select the most appropriate:
+
+- Programming language.
+- Application development framework.
+- Android development technology.
+- Local database engine.
+- State management solution.
+- Application architecture.
+- Dependency management system.
+- Notification system.
+- Local file management solution.
+- Chart and reporting libraries.
+- Testing frameworks.
+- Build and deployment tools.
+
+Do not require the user to select a programming language or framework.
+
+Analyze the project requirements and independently choose the most reliable, maintainable, efficient, and suitable technology stack.
+
+Prioritize:
+
+- Long-term stability.
+- Excellent offline functionality.
+- Reliable database transactions.
+- Persian language and RTL compatibility.
+- Low battery consumption.
+- Fast application startup.
+- Efficient memory management.
+- Easy maintenance and future development.
+- Compatibility with a reasonable range of Android devices.
+
+Use stable, mutually compatible dependencies.
+
+Implement a clean, modular, scalable architecture with proper separation between presentation, business logic, data access, financial calculations, and application services.
+
+Avoid unnecessary dependencies and overengineering.
+
+Document the selected technology stack and explain why it was chosen.
+
+---
+
+4. Persian Language and Localization Requirements
+
+The entire application interface must be in Persian with terminology understandable to users in Afghanistan.
+
+All screens, buttons, menus, dialogs, forms, validation messages, notifications, reports, charts, onboarding pages, settings, and error messages must be translated into natural Persian.
+
+Examples:
+
+- صفحه اصلی
+- یادداشت‌ها
+- کارهای من
+- کارهای امروز
+- حسابداری شخصی
+- حسابداری مغازه
+- درآمد
+- مخارج
+- دخل و خرج
+- سرمایه
+- برداشت شخصی
+- صندوق مغازه
+- حساب بانکی
+- موجودی حساب
+- بدهی‌ها
+- طلب‌ها
+- سود و زیان
+- گزارش‌های مالی
+- پس‌انداز
+- بودجه‌بندی
+- اشخاص
+- تقویم
+- تنظیمات
+- پشتیبان‌گیری
+- بازیابی اطلاعات
+
+Mandatory localization features:
+
+- Full right-to-left layout support.
+- Correct Persian text rendering.
+- A professional, readable Persian font bundled locally.
+- Support for Persian and English numerical digits.
+- User-selectable number formatting.
+- Correct thousands separators.
+- Proper mixed Persian and English text rendering.
+- Persian-compatible search.
+- Support for Persian and Arabic character variations.
+- Correct RTL rendering in exported documents and reports.
+
+Use the Afghan Solar Hijri month names:
+
+حمل، ثور، جوزا، سرطان، اسد، سنبله، میزان، عقرب، قوس، جدی، دلو، حوت
+
+Allow the user to switch between Afghan Solar Hijri, Iranian Solar Hijri, and Gregorian calendars.
+
+Use reliable internal date representations and convert dates for display without changing the underlying records.
+
+---
+
+5. Professional UI/UX Design
+
+Create a modern, elegant, premium, minimal, and professional interface.
+
+The application must be easy to understand for ordinary users without accounting knowledge.
+
+Design requirements:
+
+- Material-inspired modern interface.
+- Clean typography.
+- Rounded cards and dialogs.
+- Professional iconography.
+- Consistent spacing.
+- Smooth and lightweight animations.
+- Clear visual hierarchy.
+- Responsive layouts for different screen sizes.
+- Support for Android system font scaling.
+- Light mode.
+- Dark mode.
+- Automatic system theme.
+- Customizable accent colors.
+- Accessible color contrast.
+- Clear empty states.
+- Helpful Persian validation messages.
+- Confirmation dialogs for destructive operations.
+
+Use semantic colors consistently:
+
+- Green for income and positive balances.
+- Red for expenses and overdue obligations.
+- Blue for transfers and neutral financial information.
+- Orange for pending tasks and warnings.
+
+Never rely only on color to communicate financial or task status.
+
+Suggested bottom navigation:
+
+1. خانه
+2. یادداشت‌ها
+3. کارها
+4. حسابداری
+5. بیشتر
+
+Provide a floating quick-action button for creating:
+
+- New note.
+- New task.
+- Personal income.
+- Personal expense.
+- Business income.
+- Business expense.
+- Money transfer.
+- Debt or receivable.
+
+Do not overcrowd the home screen.
+
+Allow users to customize, reorder, show, or hide dashboard sections.
+
+---
+
+6. First Launch and Initial Setup
+
+Create a simple Persian onboarding experience.
+
+During initial setup, allow the user to configure:
+
+- User display name.
+- Optional business name.
+- Preferred currency.
+- Preferred calendar.
+- Personal opening cash balance.
+- Business opening cash balance.
+- Optional bank accounts.
+- Optional application security.
+
+Allow all nonessential steps to be skipped.
+
+Create separate default financial spaces:
+
+- حساب‌های شخصی
+- حساب‌های مغازه
+
+Create useful default accounts and categories while allowing users to rename, archive, or customize them.
+
+Do not insert fictional financial transactions into the real user database.
+
+If demonstration data is provided, isolate it in an optional demo mode.
+
+---
+
+7. Main Dashboard
+
+Create a comprehensive and customizable dashboard.
+
+The default dashboard must prioritize notes and daily tasks because these are the primary functions of Hamed Note.
+
+Display:
+
+Productivity Overview
+
+- Today's date.
+- Today's tasks.
+- Completed tasks.
+- Remaining tasks.
+- Overdue tasks.
+- Important tasks.
+- Upcoming reminders.
+- Pinned notes.
+- Recently edited notes.
+- Daily task completion percentage.
+
+Personal Financial Overview
+
+- Current personal balance.
+- Today's income.
+- Today's expenses.
+- Monthly income.
+- Monthly expenses.
+- Total savings.
+- Total personal debts.
+- Total personal receivables.
+- Upcoming payments.
+
+Business Financial Overview
+
+- Current business cash balance.
+- Today's business income.
+- Today's business expenses.
+- Today's net operating cash flow.
+- Monthly revenue.
+- Monthly operating expenses.
+- Monthly estimated or calculated profit, depending on the accounting mode.
+- Business capital.
+- Owner withdrawals.
+- Business receivables.
+- Business debts.
+
+Allow users to hide financial amounts for privacy using a visibility toggle.
+
+Provide date filters and quick navigation to detailed records.
+
+---
+
+8. Advanced Note-Taking System
+
+Develop a complete offline note-taking module.
+
+Each note should support:
+
+- Title.
+- Text content.
+- Creation date.
+- Last modification date.
+- Category or folder.
+- Multiple tags.
+- Custom background color.
+- Priority.
+- Favorite status.
+- Pinned status.
+- Archive status.
+- Optional reminders.
+- Local attachments.
+
+Implement the following features:
+
+- Unlimited notes within available device storage.
+- Automatic saving.
+- Rich text formatting.
+- Bold, italic, underline, and strikethrough.
+- Headings.
+- Numbered lists.
+- Bullet lists.
+- Interactive checklists.
+- Text alignment.
+- Images.
+- Local document attachments.
+- Undo and redo.
+- Duplicate notes.
+- Share notes.
+- Search inside note contents.
+- Sort by title, creation date, modification date, or priority.
+- Move notes between folders.
+- Multi-selection.
+- Bulk operations.
+- Archive and restore notes.
+- Trash and recovery.
+- Optional locked or private notes.
+
+Allow users to convert a checklist item into a task and link notes to tasks, financial transactions, contacts, or reminders.
+
+Store attachments locally and include them in complete backups.
+
+---
+
+9. Advanced Task and To-Do Management
+
+Create a professional daily task management system.
+
+Each task should support:
+
+- Title.
+- Description.
+- Category.
+- Tags.
+- Creation date.
+- Start date.
+- Due date.
+- Optional due time.
+- Priority.
+- Status.
+- Completion date.
+- Reminder.
+- Recurrence rules.
+- Subtasks.
+- Checklist.
+- Optional attachments.
+- Related notes.
+
+Task statuses must include:
+
+- انجام نشده
+- در حال انجام
+- انجام شده
+- به تعویق افتاده
+- لغو شده
+
+Provide the following views:
+
+- All tasks.
+- Today's tasks.
+- Tomorrow's tasks.
+- Upcoming tasks.
+- Overdue tasks.
+- Completed tasks.
+- Important tasks.
+- Tasks without a due date.
+- Personal tasks.
+- Business tasks.
+
+Features:
+
+- Mark tasks as completed with a checkbox.
+- Reopen completed tasks.
+- Create subtasks and nested checklists.
+- Reorder tasks manually.
+- Duplicate tasks.
+- Search and filter tasks.
+- Track completion history.
+- Display daily and weekly productivity statistics.
+- Support recurring daily, weekly, monthly, yearly, and custom tasks.
+- Postpone tasks.
+- Set multiple reminders where supported.
+- Provide notification actions to complete or snooze tasks.
+- Automatically create future recurring occurrences without creating duplicates.
+
+Allow completion of tasks directly from the dashboard.
+
+A recurring task must retain its previous completion history.
+
+---
+
+10. Personal Accounting System
+
+Develop a complete personal finance module that is simple enough for everyday use but financially accurate.
+
+The module must allow the user to record:
+
+- Personal income.
+- Daily expenses.
+- Household expenses.
+- Salary.
+- Gifts received.
+- Additional income.
+- Personal purchases.
+- Cash deposits.
+- Cash withdrawals.
+- Savings contributions.
+- Refunds.
+- Money transfers.
+- Loans.
+- Debts.
+- Receivables.
+- Opening balances.
+- Financial adjustments.
+
+Default Personal Expense Categories
+
+- مواد غذایی
+- خرید خانه
+- کرایه خانه
+- آب و برق
+- اینترنت
+- موبایل
+- حمل‌ونقل
+- سوخت
+- لباس
+- درمان و دارو
+- آموزش
+- تفریح و سرگرمی
+- مهمانی
+- کمک به خانواده
+- هدایا
+- هزینه‌های متفرقه
+
+Default Personal Income Categories
+
+- معاش
+- درآمد آزاد
+- برداشت از مغازه
+- هدیه
+- درآمد اضافی
+- سایر منابع درآمد
+
+Owner withdrawals received from the business must be identifiable as internal transfers or owner distributions, not external income in consolidated reports.
+
+Allow the user to create unlimited categories and subcategories, assign icons and colors, and archive unused categories.
+
+Every financial transaction must support:
+
+- Transaction title.
+- Amount.
+- Transaction type.
+- Date and time.
+- Financial account.
+- Category.
+- Subcategory.
+- Payment method.
+- Description.
+- Related person.
+- Reference number.
+- Receipt or invoice image.
+- Optional tags.
+- Creation and modification timestamps.
+
+Support editing, duplication, filtering, searching, sorting, and safe reversal of transactions.
+
+---
+
+11. Small Business Accounting System
+
+Develop a dedicated small business accounting module that operates independently from personal finances.
+
+The module must be suitable for an internet café, photography shop, printing business, retail shop, service business, or another small business.
+
+Business Income Management
+
+Allow registration of:
+
+- Daily sales.
+- Service income.
+- Printing income.
+- Photocopying income.
+- Photography income.
+- Internet café income.
+- Product sales.
+- Additional business income.
+- Other revenue sources.
+
+Allow two income recording methods:
+
+1. Recording individual sales and service transactions.
+2. Recording summarized daily business revenue.
+
+Prevent accidental double-counting when summarized daily revenue and individual sales are used together.
+
+Business Expense Management
+
+Create customizable default expense categories such as:
+
+- خرید رنگ پرینتر
+- خرید تونر
+- خرید کاغذ
+- خرید لوازم عکاسی
+- خرید لوازم مصرفی
+- کرایه مغازه
+- پول برق
+- پول اینترنت
+- معاش کارکنان
+- تعمیرات وسایل
+- خرید تجهیزات
+- تبلیغات
+- حمل‌ونقل
+- مالیات و عوارض
+- سایر هزینه‌ها
+
+Allow the user to add, modify, and archive categories and subcategories.
+
+Business Capital Management
+
+Allow recording:
+
+- Initial business capital.
+- Additional owner investments.
+- Capital withdrawals.
+- Personal withdrawals from business funds.
+- Business assets.
+- Business liabilities.
+- Retained earnings.
+- Capital adjustments.
+
+Daily Business Closing
+
+Create a daily closing feature called "بستن حساب روزانه".
+
+Display:
+
+- Opening cash balance.
+- Total daily sales.
+- Total cash revenue.
+- Total non-cash revenue.
+- Total expenses.
+- Total owner withdrawals.
+- Capital contributions.
+- Cash transfers.
+- Expected closing cash balance.
+- Actual counted cash balance.
+- Cash shortage or surplus.
+- Daily operating result.
+
+Allow the user to save daily closing reports and review them later.
+
+Any reopening or correction of a closed day must be recorded in an audit history.
+
+---
+
+12. Accounting Engine and Financial Accuracy
+
+Financial accuracy is a critical requirement.
+
+Implement a reliable accounting engine with an internally consistent ledger, preferably using double-entry principles where appropriate, while keeping the interface simple.
+
+The user must not need professional accounting knowledge.
+
+Clearly distinguish between:
+
+- Income.
+- Expenses.
+- Assets.
+- Liabilities.
+- Owner equity.
+- Capital contributions.
+- Owner withdrawals.
+- Internal money transfers.
+- Refunds.
+- Loan repayments.
+- Financial adjustments.
+
+Mandatory accounting rules:
+
+- Capital contributions are not business revenue.
+- Owner withdrawals are not operating business expenses.
+- Transfers between accounts are not income or expenses.
+- Borrowed money is not earned income.
+- Repayment of loan principal is not an operating expense.
+- Interest payments may be recorded as expenses.
+- Opening balances are not current-period revenue.
+- Receiving payment for an already-recorded receivable must not create duplicate revenue.
+- Paying an already-recorded payable must not create duplicate expenses.
+- Refunds must correctly reverse or adjust their original financial effect.
+- Business asset purchases must be distinguished from ordinary operating expenses.
+
+Provide a simple cash-based accounting experience by default.
+
+If accrual accounting is supported, clearly distinguish accrued revenue, expenses, receivables, payables, and actual cash movements.
+
+Do not mix incompatible accounting methods in reports.
+
+When complete asset, inventory, or accrual information is unavailable, label profit calculations as estimated or cash-based operating results rather than claiming fully accurate accounting profit.
+
+Financial calculations must use exact decimal arithmetic or appropriately scaled integer amounts.
+
+Never use imprecise floating-point arithmetic for monetary calculations.
+
+Maintain transactional consistency between accounts, balances, debts, and financial reports.
+
+Use atomic database operations for transfers, repayments, reversals, and related multi-record operations.
+
+Financial transactions must not be silently deleted or modified in a way that corrupts historical reports.
+
+---
+
+13. Personal and Business Financial Separation
+
+Maintain complete separation between personal and business financial records.
+
+Each financial account and transaction must belong to a defined financial space.
+
+Provide:
+
+- Personal financial dashboard.
+- Business financial dashboard.
+- Combined financial overview.
+- Separate reports.
+- Combined reports without double-counting internal transfers.
+
+Example:
+
+If the user withdraws 500 AFN from the business cash account for personal use:
+
+- Decrease the business cash balance by 500 AFN.
+- Increase the personal cash balance by 500 AFN.
+- Record the business-side transaction as an owner withdrawal.
+- Do not classify it as an operating business expense.
+- Do not count the transfer as new external income in consolidated reports.
+- Keep both transaction records linked.
+
+Similarly, if the user invests 2,000 AFN from personal funds into the business:
+
+- Decrease personal cash by 2,000 AFN.
+- Increase business cash by 2,000 AFN.
+- Record a business capital contribution.
+- Do not classify it as business sales or operating revenue.
+
+All linked transactions must remain consistent after editing or reversal.
+
+---
+
+14. Wallet and Financial Account Management
+
+Allow the user to create and manage multiple financial accounts.
+
+Supported account types:
+
+- پول نقد شخصی
+- صندوق مغازه
+- حساب بانکی
+- کیف پول
+- پس‌انداز
+- حساب سرمایه
+- حساب‌های دیگر
+
+Each account must contain:
+
+- Account name.
+- Account type.
+- Financial space.
+- Currency.
+- Opening balance.
+- Current balance.
+- Icon.
+- Color.
+- Optional description.
+- Active or archived status.
+
+Features:
+
+- View account transaction history.
+- Transfer money between accounts.
+- Reconcile recorded balances with actual balances.
+- Create documented balance adjustments.
+- Archive unused accounts.
+- Display total available balance.
+- Warn about insufficient funds.
+- Support negative balances where appropriate.
+
+Never allow archiving or deleting an account to invalidate historical financial records.
+
+Support multiple currencies as an optional advanced feature.
+
+For cross-currency transfers, require an explicitly entered offline exchange rate.
+
+Never combine different currencies into a meaningless total without conversion.
+
+---
+
+15. Debts, Receivables and Loans
+
+Create a dedicated module called "بدهی‌ها و طلب‌ها".
+
+Allow the user to manage:
+
+- Money owed to other people.
+- Money owed by other people.
+- Personal loans.
+- Business loans.
+- Credit purchases.
+- Credit sales.
+- Partial payments.
+- Installments.
+- Due dates.
+- Payment history.
+
+Each record should contain:
+
+- Person or organization.
+- Original amount.
+- Paid amount.
+- Remaining amount.
+- Currency.
+- Financial space.
+- Registration date.
+- Due date.
+- Payment schedule.
+- Description.
+- Optional agreement or receipt.
+- Status.
+
+Possible statuses:
+
+- پرداخت نشده
+- پرداخت قسمتی
+- تسویه شده
+- سررسید گذشته
+
+Provide reminders for upcoming and overdue payments.
+
+When a debt or receivable is paid, correctly update the related account balance and remaining obligation without duplicating income or expenses.
+
+Support installment schedules, early payments, and partial settlements.
+
+Provide detailed printable statements for each person.
+
+---
+
+16. Contacts and People Management
+
+Create a local contact management module.
+
+Allow users to register:
+
+- Customers.
+- Suppliers.
+- Friends.
+- Family members.
+- Creditors.
+- Debtors.
+- Business partners.
+
+Each person may have:
+
+- Full name.
+- Phone number.
+- Address.
+- Notes.
+- Related transactions.
+- Debts.
+- Receivables.
+- Payment history.
+- Current financial position.
+
+Allow searching and filtering contacts.
+
+Display a complete account statement for each person.
+
+Importing contacts from the Android address book must be optional and require explicit permission.
+
+Manual contact creation must work without permissions.
+
+---
+
+17. Budget Management
+
+Create a personal and business budgeting module.
+
+Allow the user to create:
+
+- Daily budgets.
+- Weekly budgets.
+- Monthly budgets.
+- Annual budgets.
+- Custom-period budgets.
+- Category-based budgets.
+- Overall spending budgets.
+
+Display:
+
+- Planned budget.
+- Actual spending.
+- Remaining budget.
+- Percentage used.
+- Overspending amount.
+- Previous period comparison.
+
+Provide customizable warnings when spending reaches selected thresholds, such as 50%, 75%, 90%, or 100% of a budget.
+
+Do not count internal transfers or savings allocations as ordinary consumption expenses.
+
+---
+
+18. Savings and Financial Goals
+
+Create a savings goal system.
+
+Example goals:
+
+- خرید موبایل
+- خرید کمپیوتر
+- خرید موتر
+- توسعه مغازه
+- خرید تجهیزات
+- هزینه سفر
+- صندوق اضطراری
+
+Each goal should support:
+
+- Goal name.
+- Target amount.
+- Current saved amount.
+- Target date.
+- Linked savings account.
+- Optional icon.
+- Optional image.
+- Contribution history.
+
+Display:
+
+- Progress percentage.
+- Remaining amount.
+- Required monthly contribution.
+- Estimated completion based on current contribution patterns.
+
+Savings contributions must be recorded as transfers or allocations rather than artificial expenses.
+
+Do not allow the same money to be counted multiple times across different goals.
+
+---
+
+19. Recurring Transactions and Financial Reminders
+
+Allow users to configure recurring financial obligations such as:
+
+- Monthly shop rent.
+- Home rent.
+- Electricity bills.
+- Internet bills.
+- Employee salaries.
+- Loan installments.
+- Subscriptions.
+- Regular income.
+- Regular savings contributions.
+
+Support:
+
+- Daily recurrence.
+- Weekly recurrence.
+- Monthly recurrence.
+- Yearly recurrence.
+- Custom recurrence.
+- Start and end dates.
+- Reminder before the due date.
+- Snooze.
+- Skip occurrence.
+- Mark as paid.
+- Edit a single occurrence or future occurrences.
+
+By default, a scheduled expense must not be treated as an actually paid expense until the user confirms payment.
+
+Optional automatic posting must be explicitly enabled by the user.
+
+Recurring operations must be idempotent and must not generate duplicate transactions.
+
+---
+
+20. Calendar System
+
+Implement an integrated offline calendar.
+
+The calendar must display:
+
+- Notes with scheduled dates.
+- Daily tasks.
+- Completed tasks.
+- Reminders.
+- Income records.
+- Expenses.
+- Recurring payments.
+- Debt due dates.
+- Business closing records.
+
+Support:
+
+- Daily view.
+- Weekly view.
+- Monthly view.
+- Agenda view.
+- Afghan Solar Hijri calendar.
+- Iranian Solar Hijri calendar.
+- Gregorian calendar.
+- Navigation to previous and future dates.
+
+Selecting a date should show its associated tasks, financial transactions, notes, and reminders.
+
+Allow users to create new records directly from a selected calendar date.
+
+Handle leap years, month lengths, timezone changes, and recurring dates correctly.
+
+---
+
+21. Financial Reports and Analytics
+
+Create a comprehensive offline reporting system.
+
+Provide reports for:
+
+- Daily income and expenses.
+- Weekly income and expenses.
+- Monthly income and expenses.
+- Annual income and expenses.
+- Custom date ranges.
+- Personal cash flow.
+- Business cash flow.
+- Income by category.
+- Expenses by category.
+- Account balances.
+- Cash movement.
+- Capital contributions.
+- Owner withdrawals.
+- Business operating results.
+- Profit and loss when sufficient accounting information is available.
+- Debts and receivables.
+- Budget performance.
+- Savings progress.
+- Payment methods.
+- Contact account statements.
+- Daily business closing.
+- Month-to-month comparison.
+- Year-to-year comparison.
+
+Use professional visualizations:
+
+- Pie charts.
+- Donut charts.
+- Bar charts.
+- Line charts.
+- Financial trend charts.
+- Progress indicators.
+- Summary tables.
+
+Allow users to filter reports by:
+
+- Date range.
+- Personal or business financial space.
+- Account.
+- Category.
+- Person.
+- Payment method.
+- Currency.
+- Transaction type.
+
+All reports must be generated locally without internet access.
+
+Charts must handle empty datasets correctly and remain understandable with Persian labels.
+
+Every summary amount should allow the user to access its underlying transactions.
+
+---
+
+22. Export, Import and Sharing
+
+Support exporting applicable records and reports to:
+
+- PDF.
+- Excel XLSX.
+- CSV.
+- JSON.
+
+PDF reports must support:
+
+- Persian fonts.
+- Correct RTL layout.
+- Report title.
+- Date range.
+- Detailed financial tables.
+- Totals.
+- Page numbering.
+- Optional business name.
+
+Support Android's standard sharing and file-saving mechanisms.
+
+Allow importing compatible financial records from structured files where appropriate.
+
+Before importing:
+
+- Validate the file format.
+- Display a preview.
+- Validate dates and monetary amounts.
+- Detect potential duplicates.
+- Explain how records will be merged.
+- Require confirmation.
+- Perform the import atomically when possible.
+
+A failed import must not leave the database partially modified.
+
+---
+
+23. Fully Offline Local Database
+
+The application must use a reliable local database stored in the application's private device storage.
+
+Do not require:
+
+- Firebase.
+- Cloud databases.
+- Remote APIs.
+- External authentication.
+- Online accounts.
+- Web servers.
+- Internet connectivity.
+
+Design a normalized, maintainable database schema covering:
+
+- Application settings.
+- Financial spaces.
+- Accounts.
+- Transactions.
+- Ledger entries.
+- Transfers.
+- Categories.
+- Subcategories.
+- Contacts.
+- Debts.
+- Receivables.
+- Repayments.
+- Budgets.
+- Savings goals.
+- Notes.
+- Note folders.
+- Tags.
+- Tasks.
+- Subtasks.
+- Reminders.
+- Recurring schedules.
+- Attachments.
+- Daily business closing records.
+- Audit logs.
+- Backup metadata.
+
+Use:
+
+- Stable unique identifiers.
+- Foreign-key relationships or equivalent integrity mechanisms.
+- Appropriate database indexes.
+- Reliable transactions.
+- Schema versioning.
+- Database migration strategies.
+- Data validation.
+- Integrity checks.
+
+Never use temporary cache storage as the primary database location.
+
+Never erase the existing database automatically when the database schema changes.
+
+Data must survive application restarts, device restarts, application updates, and unexpected application termination.
+
+---
+
+24. Backup and Restore System
+
+Implement a professional local backup system.
+
+Features:
+
+- Manual full backup.
+- Scheduled automatic local backup where Android permits it.
+- User-configurable backup frequency.
+- Backup history.
+- User-selected backup location.
+- Restore from backup file.
+- Backup integrity verification.
+- Optional password-protected encrypted backups.
+- Backup storage management.
+- Configurable backup retention.
+
+A complete backup must include:
+
+- All notes.
+- All tasks.
+- All financial records.
+- All accounts.
+- All contacts.
+- All debts.
+- All categories.
+- All settings.
+- All reminders.
+- All attachments.
+- All financial history.
+
+A complete backup must be portable between compatible devices and must not depend exclusively on encryption keys available only on the original phone.
+
+Before restoring:
+
+- Validate the backup.
+- Verify compatibility.
+- Display backup information.
+- Explain whether data will be replaced or merged.
+- Create a safety backup of current data.
+- Ask the user for confirmation.
+
+Restore operations must be atomic and recoverable if interrupted.
+
+Use Android's supported storage access mechanisms.
+
+Clearly warn the user that uninstalling the application or losing the device may permanently destroy local information unless an external backup exists.
+
+---
+
+25. Privacy and Application Security
+
+Treat all personal and financial data as sensitive.
+
+Implement:
+
+- Optional application PIN.
+- Optional password.
+- Biometric authentication where supported.
+- Automatic application locking.
+- Configurable lock timeout.
+- Secure credential storage.
+- Optional encrypted database storage using a proven solution.
+- Optional encrypted backup files.
+- Sensitive amount visibility toggle.
+- Optional screenshot prevention.
+- Private notification mode.
+- Protection against accidental data exposure.
+
+Use Android-supported secure key storage where appropriate.
+
+Do not store passwords or PINs in plaintext.
+
+Do not implement custom cryptographic algorithms.
+
+Do not include:
+
+- Advertising SDKs.
+- Analytics trackers.
+- Remote crash-reporting services.
+- Hidden telemetry.
+- Data collection services.
+- Unnecessary network permissions.
+
+Keep application permissions minimal.
+
+Explain clearly that forgetting an encryption password may make encrypted backups unrecoverable.
+
+---
+
+26. Search, Filtering and Organization
+
+Create a global search feature accessible throughout the application.
+
+Search across:
+
+- Notes.
+- Tasks.
+- Financial transactions.
+- Categories.
+- Contacts.
+- Debts.
+- Receivables.
+- Account names.
+- Descriptions.
+- Tags.
+
+Support:
+
+- Instant search.
+- Advanced filters.
+- Date ranges.
+- Amount ranges.
+- Transaction types.
+- Account selection.
+- Category selection.
+- Financial space selection.
+- Status selection.
+- Sorting.
+- Saved filters where useful.
+
+Normalize Persian and Arabic character variations, including ی/ي and ک/ك.
+
+Support searches using both Persian and English digits.
+
+Maintain fast search performance as the local database grows.
+
+---
+
+27. Trash, Undo and Data Recovery
+
+Prevent accidental data loss.
+
+Provide:
+
+- Trash for deleted notes and tasks.
+- Restore functionality.
+- Permanent deletion with confirmation.
+- Optional automatic trash cleanup.
+- Undo for appropriate recent actions.
+- Bulk selection and recovery.
+
+For financial records, use safe correction or reversal mechanisms instead of silently removing posted ledger entries.
+
+Allow deleting unposted financial drafts.
+
+Maintain an audit history showing important financial corrections.
+
+Provide clear explanations before destructive operations.
+
+---
+
+28. Notifications and Android Integration
+
+All notifications must work offline.
+
+Support notifications for:
+
+- Upcoming tasks.
+- Overdue tasks.
+- Daily task summaries.
+- Debt due dates.
+- Upcoming bills.
+- Recurring expenses.
+- Budget warnings.
+- Backup reminders.
+- Daily business closing reminders.
+
+Provide notification categories and customizable notification preferences.
+
+Respect Android permission requirements, battery restrictions, and background execution limits.
+
+Restore necessary scheduled reminders after device restart and application update where supported.
+
+Do not claim guaranteed exact-time background execution on devices that restrict it.
+
+If feasible, implement Android home-screen widgets for:
+
+- Today's tasks.
+- Quick note creation.
+- Quick expense registration.
+- Personal balance.
+- Business cash balance.
+
+Financial widgets must provide privacy controls.
+
+---
+
+29. Optional Advanced Business Features
+
+After completing the core application, implement optional modules that can be enabled or disabled from settings.
+
+These may include:
+
+Simple Inventory Management
+
+- Products and supplies.
+- Purchase costs.
+- Stock quantities.
+- Stock additions.
+- Stock consumption.
+- Low-stock warnings.
+- Inventory valuation.
+- Cost of goods sold using a consistent documented valuation method.
+
+Asset Management
+
+- Computers.
+- Printers.
+- Cameras.
+- Furniture.
+- Business equipment.
+- Purchase price.
+- Purchase date.
+- Current estimated value.
+- Maintenance expenses.
+- Optional depreciation.
+
+Simple Invoice Management
+
+- Customer invoices.
+- Invoice numbers.
+- Products or services.
+- Quantities.
+- Unit prices.
+- Discounts.
+- Total amounts.
+- Paid and unpaid balances.
+- PDF invoice export.
+
+Business Expansion
+
+- Optional support for multiple independent businesses.
+- Separate financial accounts for each business.
+- Independent reporting.
+- Consolidated reporting without duplicate internal transfers.
+
+These advanced modules must remain optional and must not complicate the core user experience.
+
+---
+
+30. Application Settings
+
+Provide a complete Persian settings screen.
+
+Include:
+
+- User profile.
+- Business information.
+- Application theme.
+- Font size.
+- Accent color.
+- Currency.
+- Calendar type.
+- Number format.
+- Default financial account.
+- Default expense category.
+- Week starting day.
+- Notification preferences.
+- Security settings.
+- Backup settings.
+- Dashboard customization.
+- Module visibility.
+- Data import and export.
+- Storage usage.
+- Application information.
+- Database integrity check.
+- Help and user guide.
+- Reset application.
+
+Resetting the application must require explicit confirmation and offer a complete backup first.
+
+---
+
+31. Performance and Reliability
+
+Optimize the application for everyday use on both modern and moderately powerful Android devices.
+
+Requirements:
+
+- Fast startup.
+- Smooth scrolling.
+- Efficient local database queries.
+- Lazy loading or pagination for large datasets.
+- Low battery consumption.
+- Optimized attachment storage.
+- Background execution for expensive operations.
+- Non-blocking report generation.
+- No application freezing during backup or import.
+- Meaningful progress indicators.
+- Reliable error handling.
+- Graceful recovery from unexpected failures.
+
+The application must remain responsive with thousands of notes, tasks, contacts, and financial transactions.
+
+Handle storage shortages, corrupted files, invalid inputs, interrupted operations, and database errors safely.
+
+Never display technical stack traces as ordinary user-facing errors.
+
+---
+
+32. Testing and Quality Assurance
+
+Implement automated and manual tests for all critical modules.
+
+Mandatory testing areas:
+
+- Note creation, editing, deletion, and recovery.
+- Automatic note saving.
+- Task completion and reopening.
+- Recurring tasks.
+- Calendar conversion.
+- Leap years.
+- Persian text rendering.
+- Income registration.
+- Expense registration.
+- Account transfers.
+- Financial precision.
+- Capital contributions.
+- Owner withdrawals.
+- Debt creation.
+- Partial repayments.
+- Full settlements.
+- Refunds.
+- Business daily closing.
+- Financial reports.
+- Duplicate transaction prevention.
+- Budget calculations.
+- Savings allocations.
+- Backup creation.
+- Backup restoration.
+- Database migration.
+- Offline functionality.
+- Application restart.
+- Device restart.
+- Permission denial.
+- Invalid user input.
+- Security controls.
+- Large datasets.
+
+Verify that every screen, menu, button, form, filter, chart, and navigation action works correctly.
+
+Required Financial Acceptance Tests
+
+Test 1:
+
+Create an account with an opening balance of 1,000 AFN. Add 500 AFN of income and 200 AFN of expenses. The final balance must be 1,300 AFN.
+
+Test 2:
+
+Transfer 500 AFN from one internal account to another. The combined balance must remain unchanged, and no additional external income or expense must be created.
+
+Test 3:
+
+Register a 2,000 AFN owner capital contribution. Business cash must increase by 2,000 AFN without increasing business operating revenue or profit.
+
+Test 4:
+
+Withdraw 500 AFN from business cash for personal use. Business cash must decrease, personal cash must increase, and business operating expenses must remain unchanged.
+
+Test 5:
+
+Register a debt of 1,000 AFN and pay 300 AFN toward the principal. The remaining debt must be 700 AFN. The linked cash account must reflect the payment correctly without duplicate expenses.
+
+Test 6:
+
+Record business revenue of 5,000 AFN and ordinary operating expenses of 1,500 AFN. Under the stated simple cash-based assumptions, the operating result must be 3,500 AFN.
+
+Additional owner withdrawals must not change this operating result.
+
+Test 7:
+
+Create a complete backup containing notes, tasks, financial records, and attachments. Restore it into a clean installation and verify that all records, relationships, balances, and attachments are preserved.
+
+Test 8:
+
+Install and use the application with airplane mode enabled. All core features must work without any internet connection.
+
+Test 9:
+
+Interrupt a money transfer or database operation. Verify that no partial transaction or inconsistent account balance remains.
+
+Test 10:
+
+Update an existing application installation containing real data. Verify that database migrations preserve all previous records.
+
+Do not claim a test has passed unless it was actually executed successfully.
+
+---
+
+33. Development Rules
+
+Follow these mandatory rules:
+
+- Build a real application, not a static UI demonstration.
+- Do not use placeholder functionality.
+- Do not create non-functional buttons.
+- Do not leave unfinished screens.
+- Do not use fake financial calculations.
+- Do not use hardcoded financial balances.
+- Do not rely on internet services.
+- Do not require online registration.
+- Do not remove existing data during updates.
+- Do not silently ignore errors.
+- Do not leave critical TODO comments as substitutes for implementation.
+- Do not provide pseudocode instead of working source code.
+- Do not unnecessarily request technical decisions from the user.
+- Make reasonable professional decisions independently.
+- Document important design decisions and known limitations.
+- Preserve financial accuracy, privacy, and data integrity above decorative features.
+
+If the project is too large to complete in one generation, divide implementation into organized milestones while preserving a consistent architecture and database schema.
+
+Prioritize completing and testing the core modules before optional advanced features.
+
+Maintain a development progress document showing implemented features, pending features, completed tests, and known limitations.
+
+Do not declare the application finished until all mandatory features are implemented and verified.
+
+---
+
+34. Final Deliverables
+
+Provide a complete Android application project containing:
+
+1. Full application source code.
+2. Complete folder and file structure.
+3. All required local resources.
+4. Persian language resources.
+5. Application icons.
+6. Bundled Persian fonts with appropriate licenses.
+7. Complete database implementation.
+8. Database schema documentation.
+9. Database migration implementation.
+10. Automated tests.
+11. Test execution results.
+12. Dependency configuration and lockfiles where supported.
+13. Build configuration.
+14. Android permission documentation.
+15. Security documentation.
+16. Backup and restore documentation.
+17. Persian user manual.
+18. Windows build and installation instructions.
+19. README file.
+20. CHANGELOG file.
+21. Installable APK if the available environment supports building it.
+22. Android App Bundle if supported and appropriate.
+23. Instructions for generating debug and release builds.
+
+Provide simple build commands or optional build scripts so the user can compile the project on a Windows computer without unnecessary complexity.
+
+Keep private signing keys and credentials outside the source code.
+
+If an APK cannot be built in the available environment, clearly explain the limitation and provide verified source files and exact build instructions instead of pretending that an APK was generated.
+
+---
+
+35. Final Objective
+
+The completed Hamed Note application must feel like a combination of a premium personal notebook, professional task manager, personal finance manager, and small business accounting application.
+
+It must be:
+
+- Fully Persian.
+- Completely offline.
+- Secure.
+- Fast.
+- Reliable.
+- Beautiful.
+- Easy to use.
+- Financially accurate.
+- Expandable.
+- Maintainable.
+- Suitable for long-term daily use.
+
+The user should be able to manage personal life, daily tasks, notes, personal money, business revenue, business expenses, capital, debts, receivables, budgets, savings, and financial history entirely within this application.
+
+Start by analyzing the complete requirements, choosing the optimal technology stack, defining the application architecture and database schema, and then implementing the actual working application.
+
+Do not stop after producing a development plan, interface mockup, or technical explanation.
+
+Proceed with the real implementation, testing, documentation, and build process using the capabilities available to you.
+
+The final product must be named Hamed Note.
